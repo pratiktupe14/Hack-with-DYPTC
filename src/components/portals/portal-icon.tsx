@@ -1,0 +1,83 @@
+import {
+  AlertTriangle,
+  Award,
+  BarChart3,
+  Bell,
+  BookOpen,
+  Briefcase,
+  Building2,
+  Calendar,
+  ClipboardList,
+  Clock,
+  Cpu,
+  CreditCard,
+  FileText,
+  FolderKanban,
+  Globe,
+  History,
+  Inbox,
+  LayoutDashboard,
+  LifeBuoy,
+  Lightbulb,
+  Lock,
+  MessageSquare,
+  NotebookPen,
+  Package,
+  QrCode,
+  Settings,
+  ShieldAlert,
+  ShieldCheck,
+  Sliders,
+  Target,
+  Upload,
+  User,
+  Users,
+} from "lucide-react";
+
+const ICON_MAP = {
+  "layout-dashboard": LayoutDashboard,
+  user: User,
+  users: Users,
+  target: Target,
+  upload: Upload,
+  "qr-code": QrCode,
+  bell: Bell,
+  "life-buoy": LifeBuoy,
+  "bar-chart-3": BarChart3,
+  settings: Settings,
+  cpu: Cpu,
+  "folder-kanban": FolderKanban,
+  "credit-card": CreditCard,
+  "shield-check": ShieldCheck,
+  "file-text": FileText,
+  globe: Globe,
+  award: Award,
+  history: History,
+  inbox: Inbox,
+  clock: Clock,
+  "notebook-pen": NotebookPen,
+  "book-open": BookOpen,
+  "clipboard-list": ClipboardList,
+  calendar: Calendar,
+  package: Package,
+  "alert-triangle": AlertTriangle,
+  "building-2": Building2,
+  lightbulb: Lightbulb,
+  briefcase: Briefcase,
+  lock: Lock,
+  "message-square": MessageSquare,
+  "shield-alert": ShieldAlert,
+  sliders: Sliders,
+} as const;
+
+export function PortalIcon({
+  iconKey,
+  className,
+}: {
+  iconKey: string;
+  className?: string;
+}) {
+  const Icon =
+    ICON_MAP[iconKey as keyof typeof ICON_MAP] ?? LayoutDashboard;
+  return <Icon className={className} aria-hidden="true" />;
+}

@@ -1,0 +1,806 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "lenis/dist/lenis.css";
+
+@theme inline {
+  /* Core brand cosmic palette */
+  --color-midnight-navy: #080a20;
+  --color-cosmic-black: #050610;
+  --color-cosmic-purple: #7851d7;
+  --color-electric-blue: #2563eb;
+  --color-fire-orange: #ff8c32;
+  --color-metallic-gold: #ffc96c;
+  --color-platinum-white: #f4f4f5;
+
+  /* Elevated surface scale */
+  --color-surface-0: #050610;
+  --color-surface-1: #080a20;
+  --color-surface-2: #0d112b;
+  --color-surface-3: #14193b;
+
+  /* Semantic surfaces & shadcn tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Typography */
+  --font-display: var(--font-orbitron), var(--font-oxanium), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-oxanium), var(--font-orbitron), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #050610;
+  --foreground: #f4f4f5;
+  --card: #0b0f26;
+  --card-foreground: #f4f4f5;
+  --popover: #0a0d22;
+  --popover-foreground: #f4f4f5;
+  --primary: #7851d7;
+  --primary-foreground: #f4f4f5;
+  --secondary: #121738;
+  --secondary-foreground: #f4f4f5;
+  --muted: #131836;
+  --muted-foreground: #a5aecb;
+  --accent: #2563eb;
+  --accent-foreground: #f4f4f5;
+  --destructive: #dc2626;
+  --destructive-foreground: #f4f4f5;
+  --border: rgba(244, 244, 245, 0.12);
+  --input: rgba(244, 244, 245, 0.18);
+  --ring: #7851d7;
+
+  /* Route-level character accent variables (dynamically updated by CharacterThemeProvider) */
+  --theme-accent-primary: #7851d7;
+  --theme-accent-secondary: #ff8c32;
+  --theme-accent-tertiary: #ffc96c;
+  --theme-surface: #080a20;
+  --theme-glow: rgba(120, 81, 215, 0.3);
+
+  /* Portal accent variables */
+  --portal-accent: #7851d7;
+  --portal-accent-secondary: #2563eb;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--theme-accent-tertiary);
+    outline-offset: 2px;
+  }
+
+  /* Subtle dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #050610;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(165, 174, 203, 0.25);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(120, 81, 215, 0.5);
+  }
+}
+
+/* Lenis smooth scroll base hygiene */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Cinematic utilities */
+.text-metallic {
+  background: linear-gradient(180deg, #ffffff 0%, #e6e7ef 48%, #ffc96c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-metallic-silver {
+  background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 58%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-metallic-theme {
+  background: linear-gradient(
+    180deg,
+    #f4f4f5 0%,
+    #f4f4f5 42%,
+    var(--theme-accent-tertiary) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass-panel {
+  background: rgba(8, 10, 32, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(244, 244, 245, 0.12);
+}
+
+.dashboard-panel {
+  background: #0b0f26;
+  border: 1px solid rgba(244, 244, 245, 0.09);
+}
+
+.cosmic-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(244, 244, 245, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 244, 245, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Portal & cinematic keyframe animations */
+@keyframes portal-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes portal-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes cosmic-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes cosmic-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes hero-zoom-left {
+  0% {
+    transform: scale(1.0);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes hero-zoom-right {
+  0% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1.09);
+  }
+}
+
+@keyframes ember-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 12px), -140px, 0);
+    opacity: 0;
+  }
+}
+
+.animate-hero-zoom-left {
+  animation: hero-zoom-left 22s ease-in-out infinite alternate;
+}
+
+.animate-hero-zoom-right {
+  animation: hero-zoom-right 25s ease-in-out infinite alternate;
+}
+
+.animate-ember-drift {
+  animation: ember-drift var(--drift-dur, 12s) linear var(--drift-delay, 0s) infinite;
+}
+
+.animate-portal-slow {
+  animation: portal-spin-slow 28s linear infinite;
+}
+
+.animate-portal-reverse {
+  animation: portal-spin-reverse 20s linear infinite;
+}
+
+.animate-cosmic-float {
+  animation: cosmic-float 6s ease-in-out infinite;
+}
+
+.animate-cosmic-pulse {
+  animation: cosmic-pulse 4s ease-in-out infinite;
+}
+
+/* Accordion radix transitions */
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+.animate-accordion-down {
+  animation: accordion-down 0.22s ease-out;
+}
+
+.animate-accordion-up {
+  animation: accordion-up 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-portal-slow,
+  .animate-portal-reverse,
+  .animate-cosmic-float,
+  .animate-cosmic-pulse,
+  .animate-hero-zoom-left,
+  .animate-hero-zoom-right,
+  .animate-ember-drift {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =====================================================================
+   SCOPED LIGHT THEME — ADMIN & ORGANIZER MANAGEMENT PORTALS ONLY
+   Public website, Participant (/dashboard), Judge (/judge), and Volunteer
+   (/volunteer) retain their existing dark themes untouched.
+   ===================================================================== */
+.mgmt-light,
+body[data-portal-theme="light"] {
+  --background: #f5f7fb;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #1d4ed8;
+  --primary-foreground: #ffffff;
+  --secondary: #eff6ff;
+  --secondary-foreground: #1e3a8a;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --accent: #fff7ed;
+  --accent-foreground: #c2410c;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: #1d4ed8;
+  --theme-accent-tertiary: #1d4ed8;
+  color-scheme: light;
+}
+
+body[data-portal-theme="light"] {
+  background-color: #f5f7fb !important;
+  color: #0f172a !important;
+}
+
+.mgmt-light {
+  background-color: #f5f7fb;
+  color: #0f172a;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+.mgmt-light input,
+.mgmt-light textarea,
+.mgmt-light select,
+body[data-portal-theme="light"] [role="dialog"] input,
+body[data-portal-theme="light"] [role="dialog"] textarea,
+body[data-portal-theme="light"] [role="dialog"] select {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.mgmt-light input::placeholder,
+.mgmt-light textarea::placeholder,
+body[data-portal-theme="light"] [role="dialog"] input::placeholder,
+body[data-portal-theme="light"] [role="dialog"] textarea::placeholder {
+  color: #64748b;
+}
+
+.mgmt-light input:focus-visible,
+.mgmt-light textarea:focus-visible,
+.mgmt-light select:focus-visible,
+body[data-portal-theme="light"] [role="dialog"] input:focus-visible,
+body[data-portal-theme="light"] [role="dialog"] textarea:focus-visible,
+body[data-portal-theme="light"] [role="dialog"] select:focus-visible {
+  outline: 2px solid rgba(29, 78, 216, 0.35);
+  outline-offset: 0px;
+  border-color: #1d4ed8;
+}
+
+/* Light-theme Radix portals (dropdowns, dialogs, popovers, tooltips) */
+body[data-portal-theme="light"] [role="dialog"] > div,
+body[data-portal-theme="light"] [data-radix-popper-content-wrapper] [role="menu"],
+body[data-portal-theme="light"] [data-radix-popper-content-wrapper] [role="listbox"],
+body[data-portal-theme="light"] [data-radix-popper-content-wrapper] [data-slot="tooltip-content"] {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #e2e8f0;
+  color-scheme: light;
+}
+
+body[data-portal-theme="light"] [data-radix-popper-content-wrapper] [role="menuitem"],
+body[data-portal-theme="light"] [data-radix-popper-content-wrapper] [role="option"] {
+  color: #0f172a;
+}
+
+body[data-portal-theme="light"] [data-radix-popper-content-wrapper] [role="menuitem"]:hover,
+body[data-portal-theme="light"] [data-radix-popper-content-wrapper] [role="menuitem"][data-highlighted] {
+  background-color: #eff6ff;
+  color: #1e3a8a;
+}
+
+.mgmt-light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.mgmt-light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+.mgmt-light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Scoped light-theme utility overrides for enterprise Admin/Organizer headings */
+.mgmt-light .mgmt-heading {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #0f172a;
+}
+
+.mgmt-light .mgmt-brand {
+  font-family: var(--font-orbitron), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@media print {
+  .mgmt-light {
+    background: #ffffff !important;
+  }
+}
+
+/* Single responsive character artwork mask — avoids duplicate <img> downloads */
+.character-mask-responsive {
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, black 34%, black 86%, transparent 100%);
+  mask-image: linear-gradient(to top, transparent 0%, black 34%, black 86%, transparent 100%);
+}
+
+@media (min-width: 1024px) {
+  .character-mask-responsive {
+    -webkit-mask-image: linear-gradient(to left, black 58%, transparent 100%),
+      linear-gradient(to top, black 72%, transparent 98%),
+      linear-gradient(to bottom, black 82%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to left, black 58%, transparent 100%),
+      linear-gradient(to top, black 72%, transparent 98%),
+      linear-gradient(to bottom, black 82%, transparent 100%);
+    mask-composite: intersect;
+  }
+}
+
+/* Restrained lightning ambient pulse behind Thor banner (artwork stays static) */
+@keyframes thor-lightning-pulse {
+  0%, 86%, 100% {
+    opacity: 0.22;
+  }
+  88% {
+    opacity: 0.58;
+  }
+  90% {
+    opacity: 0.25;
+  }
+  92% {
+    opacity: 0.72;
+  }
+  95% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes ambient-mote {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(var(--mote-x, 10px), -42px, 0);
+    opacity: 0;
+  }
+}
+
+.animate-thor-lightning {
+  animation: thor-lightning-pulse 7.5s ease-in-out infinite;
+}
+
+@keyframes doom-mystic-pulse {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.animate-doom-mystic {
+  animation: doom-mystic-pulse 6s ease-in-out infinite;
+}
+
+@keyframes hero-title-sweep {
+  0% {
+    background-position: -140% 0;
+  }
+  100% {
+    background-position: 180% 0;
+  }
+}
+
+.animate-hero-sweep {
+  background-size: 220% 100%;
+  animation: hero-title-sweep 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.52s 1 both;
+}
+
+@keyframes cap-streak-glide {
+  0%, 100% {
+    transform: translate3d(-4%, 0, 0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate3d(4%, 0, 0);
+    opacity: 0.42;
+  }
+}
+
+.animate-cap-streak {
+  animation: cap-streak-glide 9s ease-in-out infinite;
+}
+
+.animate-ambient-mote {
+  animation: ambient-mote var(--mote-dur, 9s) ease-in-out var(--mote-delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-thor-lightning,
+  .animate-doom-mystic,
+  .animate-hero-sweep,
+  .animate-cap-streak,
+  .animate-ambient-mote,
+  .animate-intro-sweep,
+  .animate-scan-line-v,
+  .animate-gamma-breathe,
+  .animate-symbol-spin,
+  .animate-vibranium-pulse,
+  .animate-border-glow-shift,
+  .animate-lock-breathe,
+  .animate-n8n-flow,
+  .animate-toast-progress,
+  .animate-golden-sweep {
+    animation: none !important;
+  }
+}
+
+/* =====================================================================
+   PHASE 11.5 — GPU-ONLY CINEMATIC KEYFRAMES & MOTION CONTROLS
+   ===================================================================== */
+@keyframes intro-sweep {
+  0% {
+    background-position: -140% 0;
+  }
+  100% {
+    background-position: 180% 0;
+  }
+}
+
+@keyframes scan-line-vertical {
+  0% {
+    transform: translate3d(0, -10%, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.4;
+  }
+  85% {
+    opacity: 0.32;
+  }
+  100% {
+    transform: translate3d(0, 100vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes gamma-breathe {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.56;
+  }
+}
+
+@keyframes symbol-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vibranium-pulse {
+  0%,
+  100% {
+    opacity: 0.26;
+  }
+  50% {
+    opacity: 0.58;
+  }
+}
+
+@keyframes border-glow-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes lock-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes n8n-flow-dash {
+  from {
+    stroke-dashoffset: 64;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes toast-progress-shrink {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes golden-sweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  }
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-18deg);
+  }
+}
+
+.animate-intro-sweep {
+  background-size: 220% 100%;
+  animation: intro-sweep 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.18s 1 both;
+}
+
+.animate-scan-line-v {
+  animation: scan-line-vertical 7.5s linear infinite;
+}
+
+.animate-gamma-breathe {
+  animation: gamma-breathe 5.5s ease-in-out infinite;
+}
+
+.animate-symbol-spin {
+  animation: symbol-spin-slow 46s linear infinite;
+}
+
+.animate-vibranium-pulse {
+  animation: vibranium-pulse 5s ease-in-out infinite;
+}
+
+.animate-border-glow-shift {
+  animation: border-glow-shift 5.5s ease-in-out infinite;
+}
+
+.animate-lock-breathe {
+  animation: lock-breathe 3.2s ease-in-out infinite;
+}
+
+.animate-n8n-flow {
+  stroke-dasharray: 6 10;
+  animation: n8n-flow-dash 2.8s linear infinite;
+}
+
+.animate-toast-progress {
+  transform-origin: left center;
+  animation: toast-progress-shrink 4.5s linear forwards;
+}
+
+.animate-golden-sweep {
+  animation: golden-sweep 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Pause ambient animations automatically when browser tab is hidden */
+html[data-tab-hidden="true"] .animate-portal-slow,
+html[data-tab-hidden="true"] .animate-portal-reverse,
+html[data-tab-hidden="true"] .animate-cosmic-float,
+html[data-tab-hidden="true"] .animate-cosmic-pulse,
+html[data-tab-hidden="true"] .animate-hero-zoom-left,
+html[data-tab-hidden="true"] .animate-hero-zoom-right,
+html[data-tab-hidden="true"] .animate-ember-drift,
+html[data-tab-hidden="true"] .animate-thor-lightning,
+html[data-tab-hidden="true"] .animate-doom-mystic,
+html[data-tab-hidden="true"] .animate-cap-streak,
+html[data-tab-hidden="true"] .animate-ambient-mote,
+html[data-tab-hidden="true"] .animate-scan-line-v,
+html[data-tab-hidden="true"] .animate-gamma-breathe,
+html[data-tab-hidden="true"] .animate-symbol-spin,
+html[data-tab-hidden="true"] .animate-vibranium-pulse,
+html[data-tab-hidden="true"] .animate-border-glow-shift,
+html[data-tab-hidden="true"] .animate-lock-breathe,
+html[data-tab-hidden="true"] .animate-n8n-flow,
+html[data-tab-hidden="true"] .animate-golden-sweep {
+  animation-play-state: paused !important;
+}
+
+/* Respect user-selected REDUCED MOTION preference immediately */
+html[data-motion-mode="reduced"] {
+  scroll-behavior: auto;
+}
+
+html[data-motion-mode="reduced"] *,
+html[data-motion-mode="reduced"] *::before,
+html[data-motion-mode="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Premium footer / nav animated link underline */
+.link-underline-sweep {
+  position: relative;
+}
+
+.link-underline-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--theme-accent-primary), var(--theme-accent-tertiary));
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-underline-sweep:hover::after,
+.link-underline-sweep:focus-visible::after {
+  transform: scaleX(1);
+}

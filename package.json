@@ -1,0 +1,54 @@
+{
+  "name": "hack-with-dyptc-2027",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hack With DYPTC 2027 — Avengers Edition (Frontend Platform, E-Cell DYPTC)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "7.0.24",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "framer-motion": "15.0.3",
+    "gsap": "3.15.1",
+    "jsqr": "^1.4.0",
+    "jszip": "^3.10.2",
+    "lenis": "1.3.32",
+    "lucide-react": "1.94.0",
+    "next": "16.5.3",
+    "qrcode": "^1.5.4",
+    "radix-ui": "1.9.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "7.94.0",
+    "react-is": "19.3.1",
+    "recharts": "3.11.3",
+    "tailwind-merge": "3.7.3",
+    "three": "0.188.0",
+    "zod": "4.6.7",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.19.5",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.5",
+    "tw-animate-css": "1.5.0",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "react-is": "$react-is"
+  }
+}

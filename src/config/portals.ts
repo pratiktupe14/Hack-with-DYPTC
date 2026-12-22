@@ -1,0 +1,143 @@
+import type { NavLinkItem, PortalRole } from "@/types/event";
+
+export interface PortalThemeConfig {
+  role: PortalRole;
+  name: string;
+  codename: string;
+  basePath: string;
+  accentPrimary: string;
+  accentSecondary: string;
+  badgeText: string;
+  demoUserName: string;
+  demoUserSubtitle: string;
+  navItems: (NavLinkItem & { iconKey: string })[];
+}
+
+export const PORTAL_CONFIGS: Record<PortalRole, PortalThemeConfig> = {
+  participant: {
+    role: "participant",
+    name: "Participant Dashboard",
+    codename: "JARVIS Command Centre",
+    basePath: "/dashboard",
+    accentPrimary: "#00D4FF",
+    accentSecondary: "#FFC96C",
+    badgeText: "DEMO PARTICIPANT",
+    demoUserName: "Aarav Kulkarni",
+    demoUserSubtitle: "Demo Participant View",
+    navItems: [
+      { label: "Overview", href: "/dashboard", iconKey: "layout-dashboard" },
+      { label: "My Profile", href: "/dashboard/profile", iconKey: "user" },
+      { label: "Team Management", href: "/dashboard/team", iconKey: "users" },
+      { label: "Registration", href: "/dashboard/registration", iconKey: "file-text" },
+      { label: "Problem Statements", href: "/dashboard/missions", iconKey: "target" },
+      { label: "Idea Submission", href: "/dashboard/submissions", iconKey: "upload" },
+      { label: "Shortlisting", href: "/dashboard/shortlisting", iconKey: "shield-check" },
+      { label: "Payment", href: "/dashboard/payment", iconKey: "credit-card" },
+      { label: "Grand Finale", href: "/dashboard/finale", iconKey: "award" },
+      { label: "Final Submission", href: "/dashboard/final-submission", iconKey: "folder-kanban" },
+      { label: "Mentorship", href: "/dashboard/mentorship", iconKey: "book-open" },
+      { label: "Schedule", href: "/dashboard/schedule", iconKey: "calendar" },
+      { label: "Digital ID Card", href: "/dashboard/id-card", iconKey: "qr-code" },
+      { label: "Certificates", href: "/dashboard/certificates", iconKey: "award" },
+      { label: "Announcements", href: "/dashboard/announcements", iconKey: "bell" },
+      { label: "Support Centre", href: "/dashboard/support", iconKey: "life-buoy" },
+      { label: "Settings", href: "/dashboard/settings", iconKey: "settings" },
+    ],
+  },
+  admin: {
+    role: "admin",
+    name: "Admin Dashboard",
+    codename: "S.H.I.E.L.D. Command Centre",
+    basePath: "/admin",
+    accentPrimary: "#2563EB",
+    accentSecondary: "#06B6D4",
+    badgeText: "DEMO ADMIN",
+    demoUserName: "Demo Organizer",
+    demoUserSubtitle: "Local Command Preview",
+    navItems: [
+      { label: "Analytics", href: "/admin", iconKey: "bar-chart-3" },
+      { label: "Event Settings", href: "/admin#settings", iconKey: "settings" },
+      { label: "Teams & Regs", href: "/admin#teams", iconKey: "users" },
+      { label: "Missions", href: "/admin#missions", iconKey: "cpu" },
+      { label: "Submissions", href: "/admin#submissions", iconKey: "folder-kanban" },
+      { label: "Payments", href: "/admin#payments", iconKey: "credit-card" },
+      { label: "QR Attendance", href: "/admin#attendance", iconKey: "qr-code" },
+      { label: "Audit Logs", href: "/admin#audit", iconKey: "shield-check" },
+    ],
+  },
+  judge: {
+    role: "judge",
+    name: "Judge Portal",
+    codename: "War Machine Tactical Evaluation",
+    basePath: "/judge",
+    accentPrimary: "#CBD5E1",
+    accentSecondary: "#DC2626",
+    badgeText: "DEMO JUDGE",
+    demoUserName: "Judge Slot #01 (Demo)",
+    demoUserSubtitle: "War Machine Scoring Console",
+    navItems: [
+      { label: "Overview", href: "/judge", iconKey: "layout-dashboard" },
+      { label: "Assigned Teams", href: "/judge/assigned", iconKey: "users" },
+      { label: "Submissions", href: "/judge/submissions", iconKey: "file-text" },
+      { label: "Online Evaluation", href: "/judge/online-evaluation", iconKey: "globe" },
+      { label: "Grand Finale Eval", href: "/judge/finale-evaluation", iconKey: "award" },
+      { label: "Scoring Rubrics", href: "/judge/rubrics", iconKey: "sliders" },
+      { label: "COI Manager", href: "/judge/conflicts", iconKey: "shield-alert" },
+      { label: "Feedback Controls", href: "/judge/feedback", iconKey: "message-square" },
+      { label: "Locks & Reopening", href: "/judge/locks", iconKey: "lock" },
+      { label: "Internal Ranking", href: "/judge/leaderboard", iconKey: "bar-chart-3" },
+      { label: "History & Audit", href: "/judge/history", iconKey: "history" },
+      { label: "Judging Schedule", href: "/judge/schedule", iconKey: "calendar" },
+      { label: "Briefings", href: "/judge/announcements", iconKey: "bell" },
+      { label: "Profile & Settings", href: "/judge/profile", iconKey: "settings" },
+    ],
+  },
+  organizer: {
+    role: "organizer",
+    name: "Organizer Portal",
+    codename: "Falcon Operations Wing",
+    basePath: "/organizer",
+    accentPrimary: "#94A3B8",
+    accentSecondary: "#EF4444",
+    badgeText: "DEMO ORGANIZER",
+    demoUserName: "Demo Organizing Lead",
+    demoUserSubtitle: "Committee Operations Shell",
+    navItems: [
+      { label: "Dashboard", href: "/organizer", iconKey: "layout-dashboard" },
+      { label: "Committees", href: "/organizer#committees", iconKey: "users" },
+      { label: "Task Tracker", href: "/organizer#tasks", iconKey: "clipboard-list" },
+      { label: "Venue Ops", href: "/organizer#venue", iconKey: "building-2" },
+      { label: "Hospitality", href: "/organizer#hospitality", iconKey: "package" },
+      { label: "Escalations", href: "/organizer#escalations", iconKey: "alert-triangle" },
+    ],
+  },
+  volunteer: {
+    role: "volunteer",
+    name: "Volunteer Portal",
+    codename: "Spider-Man Field Ops",
+    basePath: "/volunteer",
+    accentPrimary: "#DC2626",
+    accentSecondary: "#2563EB",
+    badgeText: "DEMO VOLUNTEER",
+    demoUserName: "Volunteer Slot #01 (Demo)",
+    demoUserSubtitle: "Mobile-First Field Console",
+    navItems: [
+      { label: "Field Home", href: "/volunteer", iconKey: "layout-dashboard" },
+      { label: "My Profile", href: "/volunteer/profile", iconKey: "user" },
+      { label: "My Duties", href: "/volunteer/duties", iconKey: "clipboard-list" },
+      { label: "Shift Schedule", href: "/volunteer/shifts", iconKey: "calendar" },
+      { label: "QR Scanner", href: "/volunteer/scanner", iconKey: "qr-code" },
+      { label: "Verify Participant", href: "/volunteer/verify", iconKey: "shield-check" },
+      { label: "Attendance", href: "/volunteer/attendance", iconKey: "users" },
+      { label: "Food Desk", href: "/volunteer/food", iconKey: "package" },
+      { label: "Transportation", href: "/volunteer/transport", iconKey: "globe" },
+      { label: "Inventory", href: "/volunteer/inventory", iconKey: "folder-kanban" },
+      { label: "Incidents", href: "/volunteer/incidents", iconKey: "alert-triangle" },
+      { label: "Digital ID Card", href: "/volunteer/id-card", iconKey: "award" },
+      { label: "Tasks", href: "/volunteer/tasks", iconKey: "file-text" },
+      { label: "Briefings", href: "/volunteer/announcements", iconKey: "bell" },
+      { label: "Contacts", href: "/volunteer/contacts", iconKey: "life-buoy" },
+      { label: "Settings", href: "/volunteer/settings", iconKey: "settings" },
+    ],
+  },
+};
